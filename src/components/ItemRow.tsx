@@ -1,12 +1,13 @@
 import { Pressable, StyleSheet, Text, View } from 'react-native';
+import { colors, shadows } from '../theme';
 import type { Item } from '../types/game';
 import { Card } from './Card';
 
 const rarityColors: Record<Item['rarity'], string> = {
-  common: '#d2d7e2',
-  uncommon: '#77d38b',
-  rare: '#72a7ff',
-  epic: '#c88cff',
+  common: colors.text,
+  uncommon: colors.emerald,
+  rare: colors.cyan,
+  epic: colors.violet,
 };
 
 type ItemRowProps = {
@@ -17,8 +18,10 @@ type ItemRowProps = {
 
 export function ItemRow({ item, equipped, onEquip }: ItemRowProps) {
   return (
-    <Card style={[styles.card, equipped && styles.cardEquipped]}>
-      <Text style={styles.itemIcon}>{item.type === 'weapon' ? '⚔️' : '🛡️'}</Text>
+    <Card style={[styles.card, equipped && styles.cardEquipped, { borderColor: rarityColors[item.rarity] }]}>
+      <View style={[styles.iconFrame, { borderColor: rarityColors[item.rarity] }]}>
+        <Text style={styles.itemIcon}>{item.type === 'weapon' ? '⚔️' : '🛡️'}</Text>
+      </View>
       <View style={styles.info}>
         <Text style={styles.name}>{item.name}</Text>
         <View style={[styles.rarityPill, { borderColor: rarityColors[item.rarity] }]}>
@@ -49,10 +52,16 @@ const styles = StyleSheet.create({
     gap: 14,
   },
   cardEquipped: {
-    borderColor: '#f0b84b',
-    shadowColor: '#f0b84b',
-    shadowOpacity: 0.2,
-    shadowRadius: 18,
+    ...shadows.glowGold,
+  },
+  iconFrame: {
+    alignItems: 'center',
+    backgroundColor: 'rgba(7, 13, 32, 0.72)',
+    borderRadius: 16,
+    borderWidth: 1,
+    height: 54,
+    justifyContent: 'center',
+    width: 54,
   },
   itemIcon: {
     fontSize: 30,
@@ -61,9 +70,9 @@ const styles = StyleSheet.create({
     flex: 1,
   },
   name: {
-    color: '#fff3d6',
+    color: colors.text,
     fontSize: 18,
-    fontWeight: '800',
+    fontWeight: '900',
   },
   rarity: {
     fontSize: 12,
@@ -71,6 +80,7 @@ const styles = StyleSheet.create({
   },
   rarityPill: {
     alignSelf: 'flex-start',
+    backgroundColor: 'rgba(7, 13, 32, 0.5)',
     borderRadius: 999,
     borderWidth: 1,
     marginTop: 6,
@@ -78,17 +88,19 @@ const styles = StyleSheet.create({
     paddingVertical: 4,
   },
   bonus: {
-    color: '#aeb6cf',
+    color: colors.textMuted,
     marginTop: 6,
   },
   button: {
-    backgroundColor: '#c4822e',
+    backgroundColor: colors.goldDark,
     borderRadius: 14,
+    borderColor: 'rgba(255, 215, 154, 0.36)',
+    borderWidth: 1,
     paddingHorizontal: 15,
     paddingVertical: 10,
   },
   buttonEquipped: {
-    backgroundColor: '#41506b',
+    backgroundColor: colors.emeraldDark,
   },
   buttonPressed: {
     opacity: 0.82,
@@ -98,6 +110,6 @@ const styles = StyleSheet.create({
   },
   buttonText: {
     color: '#fff7e5',
-    fontWeight: '800',
+    fontWeight: '900',
   },
 });

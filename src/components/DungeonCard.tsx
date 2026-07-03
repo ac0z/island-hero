@@ -1,5 +1,6 @@
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 import { getItemById } from '../data/items';
+import { colors } from '../theme';
 import type { Dungeon } from '../types/game';
 import { formatTime } from '../utils/formatTime';
 import { Card } from './Card';
@@ -19,7 +20,9 @@ export function DungeonCard({ dungeon, disabled, onStart }: DungeonCardProps) {
   return (
     <Card style={styles.card}>
       <View style={styles.header}>
-        <Text style={styles.icon}>{dungeon.icon}</Text>
+        <View style={styles.iconFrame}>
+          <Text style={styles.icon}>{dungeon.icon}</Text>
+        </View>
         <View style={styles.titleBlock}>
           <Text style={styles.name}>{dungeon.name}</Text>
           <Text style={styles.meta}>{formatTime(dungeon.durationSeconds)} · Risk: {dungeon.riskLabel}</Text>
@@ -56,7 +59,7 @@ export function DungeonCard({ dungeon, disabled, onStart }: DungeonCardProps) {
 
 const styles = StyleSheet.create({
   card: {
-    gap: 14,
+    gap: 16,
   },
   header: {
     alignItems: 'center',
@@ -64,18 +67,28 @@ const styles = StyleSheet.create({
     gap: 14,
   },
   icon: {
-    fontSize: 40,
+    fontSize: 38,
+  },
+  iconFrame: {
+    alignItems: 'center',
+    backgroundColor: 'rgba(84, 213, 253, 0.12)',
+    borderColor: 'rgba(84, 213, 253, 0.35)',
+    borderRadius: 20,
+    borderWidth: 1,
+    height: 62,
+    justifyContent: 'center',
+    width: 62,
   },
   titleBlock: {
     flex: 1,
   },
   name: {
-    color: '#fff3d6',
+    color: colors.text,
     fontSize: 21,
-    fontWeight: '800',
+    fontWeight: '900',
   },
   meta: {
-    color: '#9fa9c4',
+    color: colors.textMuted,
     marginTop: 4,
   },
   grid: {
@@ -84,40 +97,45 @@ const styles = StyleSheet.create({
     gap: 8,
   },
   detail: {
-    backgroundColor: '#141928',
+    backgroundColor: 'rgba(7, 13, 32, 0.62)',
+    borderColor: 'rgba(84, 213, 253, 0.18)',
+    borderWidth: 1,
     borderRadius: 999,
-    color: '#cdd5ec',
+    color: colors.text,
+    fontWeight: '800',
     overflow: 'hidden',
     paddingHorizontal: 10,
     paddingVertical: 6,
   },
   dropBox: {
-    backgroundColor: '#111827',
-    borderColor: '#2d354b',
+    backgroundColor: 'rgba(7, 13, 32, 0.72)',
+    borderColor: 'rgba(244, 182, 74, 0.22)',
     borderRadius: 16,
     borderWidth: 1,
     padding: 12,
   },
   dropLabel: {
-    color: '#8d98b4',
+    color: colors.cyan,
     fontSize: 12,
     fontWeight: '800',
     textTransform: 'uppercase',
   },
   dropText: {
-    color: '#fff3d6',
+    color: colors.goldLight,
     fontSize: 14,
     fontWeight: '800',
     marginTop: 5,
   },
   button: {
     alignItems: 'center',
-    backgroundColor: '#c4822e',
+    backgroundColor: colors.goldDark,
+    borderColor: 'rgba(255, 215, 154, 0.35)',
     borderRadius: 16,
+    borderWidth: 1,
     paddingVertical: 13,
   },
   buttonDisabled: {
-    backgroundColor: '#4c5367',
+    backgroundColor: colors.surfaceHighest,
   },
   buttonPressed: {
     opacity: 0.82,
@@ -128,6 +146,6 @@ const styles = StyleSheet.create({
   buttonText: {
     color: '#fff7e5',
     fontSize: 16,
-    fontWeight: '800',
+    fontWeight: '900',
   },
 });

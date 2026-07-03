@@ -1,6 +1,7 @@
 import { useEffect, useRef } from 'react';
 import { Animated, Modal, Pressable, StyleSheet, Text, View } from 'react-native';
 import { getDungeonById } from '../data/dungeons';
+import { colors, shadows } from '../theme';
 import type { RewardResult } from '../types/game';
 
 type RewardModalProps = {
@@ -38,12 +39,20 @@ export function RewardModal({ reward, onContinue }: RewardModalProps) {
   return (
     <Modal animationType="fade" transparent visible={Boolean(reward)}>
       <View style={styles.backdrop}>
-        <Animated.View style={[styles.modal, { opacity: entrance, transform: [{ scale }, { translateY }] }]}>
+        <Animated.View style={[styles.modal, { opacity: entrance, transform: [{ scale }, { translateY }] }]}> 
           <Text style={styles.sparkles}>✦ ✦ ✦</Text>
           <Text style={styles.eyebrow}>Dungeon Completed</Text>
           <Text style={styles.title}>{dungeon?.icon} {dungeon?.name}</Text>
-          <Text style={styles.reward}>+{reward?.goldGained ?? 0} Gold</Text>
-          <Text style={styles.reward}>+{reward?.xpGained ?? 0} XP</Text>
+          <View style={styles.rewardGrid}>
+            <View style={styles.rewardTile}>
+              <Text style={styles.rewardLabel}>Gold</Text>
+              <Text style={styles.reward}>+{reward?.goldGained ?? 0}</Text>
+            </View>
+            <View style={styles.rewardTile}>
+              <Text style={styles.rewardLabel}>XP</Text>
+              <Text style={styles.reward}>+{reward?.xpGained ?? 0}</Text>
+            </View>
+          </View>
           {reward?.droppedItem ? <Text style={styles.drop}>Drop: {reward.droppedItem.name}</Text> : <Text style={styles.drop}>No item drop this time.</Text>}
           {reward?.duplicateConvertedToGold ? <Text style={styles.drop}>Duplicate converted to +{reward.duplicateConvertedToGold} gold.</Text> : null}
           {reward?.leveledUp ? <Text style={styles.level}>Level up! Tiny Knight is now level {reward.newLevel}.</Text> : null}
@@ -60,60 +69,83 @@ export function RewardModal({ reward, onContinue }: RewardModalProps) {
 const styles = StyleSheet.create({
   backdrop: {
     alignItems: 'center',
-    backgroundColor: 'rgba(5, 7, 12, 0.78)',
+    backgroundColor: 'rgba(5, 7, 12, 0.86)',
     flex: 1,
     justifyContent: 'center',
     padding: 24,
   },
   modal: {
-    backgroundColor: '#1f2433',
-    borderColor: '#f0b84b',
-    borderRadius: 26,
+    backgroundColor: 'rgba(21, 27, 46, 0.96)',
+    borderColor: 'rgba(244, 182, 74, 0.55)',
+    borderRadius: 28,
     borderWidth: 1,
     padding: 24,
     width: '100%',
+    ...shadows.glowGold,
   },
   sparkles: {
-    color: '#f0b84b',
+    color: colors.gold,
     fontSize: 22,
     letterSpacing: 8,
     marginBottom: 10,
     textAlign: 'center',
   },
   eyebrow: {
-    color: '#f0b84b',
+    color: colors.cyan,
     fontSize: 13,
     fontWeight: '800',
     letterSpacing: 1,
     textTransform: 'uppercase',
   },
   title: {
-    color: '#fff3d6',
+    color: colors.text,
     fontSize: 25,
     fontWeight: '900',
     marginTop: 10,
   },
-  reward: {
-    color: '#ffffff',
-    fontSize: 20,
+  rewardGrid: {
+    flexDirection: 'row',
+    gap: 10,
+    marginTop: 18,
+  },
+  rewardTile: {
+    backgroundColor: 'rgba(7, 13, 32, 0.74)',
+    borderColor: 'rgba(244, 182, 74, 0.24)',
+    borderRadius: 18,
+    borderWidth: 1,
+    flex: 1,
+    padding: 14,
+  },
+  rewardLabel: {
+    color: colors.textMuted,
+    fontSize: 12,
     fontWeight: '800',
-    marginTop: 14,
+    letterSpacing: 0.6,
+    textTransform: 'uppercase',
+  },
+  reward: {
+    color: colors.goldLight,
+    fontSize: 20,
+    fontWeight: '900',
+    marginTop: 6,
   },
   drop: {
-    color: '#cdd5ec',
+    color: colors.text,
     fontSize: 15,
     marginTop: 10,
   },
   level: {
-    color: '#77d38b',
+    color: colors.emerald,
     fontSize: 16,
     fontWeight: '800',
     marginTop: 12,
   },
   button: {
     alignItems: 'center',
-    backgroundColor: '#c4822e',
+    backgroundColor: colors.goldDark,
+    borderColor: 'rgba(255, 215, 154, 0.38)',
     borderRadius: 16,
+    borderWidth: 1,
     marginTop: 22,
     paddingVertical: 14,
   },

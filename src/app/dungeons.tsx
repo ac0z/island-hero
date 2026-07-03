@@ -4,6 +4,7 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 import { DungeonCard } from '../components/DungeonCard';
 import { dungeonCatalog } from '../data/dungeons';
 import { useGameStore } from '../store/gameStore';
+import { colors } from '../theme';
 
 export default function DungeonsScreen() {
   const activeAdventure = useGameStore((state) => state.activeAdventure);
@@ -19,7 +20,7 @@ export default function DungeonsScreen() {
     <SafeAreaView style={styles.safeArea}>
       <ScrollView contentContainerStyle={styles.content}>
         <Text style={styles.title}>Dungeons</Text>
-        <Text style={styles.subtitle}>Send Tiny Knight away, then come back when real time has passed.</Text>
+        <Text style={styles.subtitle}>Choose an arcane route, check risk, then dispatch Tiny Knight.</Text>
         {busy ? <Text style={styles.busy}>Your hero is already adventuring.</Text> : null}
         {dungeonCatalog.map((dungeon) => (
           <DungeonCard key={dungeon.id} dungeon={dungeon} disabled={busy} onStart={(dungeonId) => void handleStart(dungeonId)} />
@@ -31,7 +32,7 @@ export default function DungeonsScreen() {
 
 const styles = StyleSheet.create({
   safeArea: {
-    backgroundColor: '#0b0f1a',
+    backgroundColor: colors.background,
     flex: 1,
   },
   content: {
@@ -40,19 +41,20 @@ const styles = StyleSheet.create({
     paddingBottom: 32,
   },
   title: {
-    color: '#fff3d6',
-    fontSize: 34,
+    color: colors.text,
+    fontSize: 36,
     fontWeight: '900',
+    letterSpacing: -0.6,
   },
   subtitle: {
-    color: '#9fa9c4',
+    color: colors.textMuted,
     fontSize: 15,
     lineHeight: 22,
     marginTop: -8,
   },
   busy: {
-    backgroundColor: '#322536',
-    borderColor: '#8a5a9f',
+    backgroundColor: 'rgba(168, 121, 255, 0.14)',
+    borderColor: colors.violet,
     borderRadius: 16,
     borderWidth: 1,
     color: '#f1d8ff',

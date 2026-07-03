@@ -3,6 +3,7 @@ import { StatusBar } from 'expo-status-bar';
 import { useEffect } from 'react';
 import { Text } from 'react-native';
 import { useGameStore } from '../store/gameStore';
+import { colors } from '../theme';
 
 export default function RootLayout() {
   const initializeGame = useGameStore((state) => state.initializeGame);
@@ -17,13 +18,18 @@ export default function RootLayout() {
       <Tabs
         screenOptions={{
           headerShown: false,
-          tabBarActiveTintColor: '#f0b84b',
+          tabBarActiveTintColor: colors.gold,
           tabBarInactiveTintColor: '#7f8aa5',
+          tabBarLabelStyle: {
+            fontSize: 12,
+            fontWeight: '800',
+            letterSpacing: 0.4,
+          },
           tabBarStyle: {
-            backgroundColor: '#111522',
-            borderTopColor: '#2f3548',
-            height: 68,
-            paddingBottom: 10,
+            backgroundColor: 'rgba(12, 19, 37, 0.98)',
+            borderTopColor: 'rgba(244, 182, 74, 0.25)',
+            height: 74,
+            paddingBottom: 12,
             paddingTop: 8,
           },
         }}

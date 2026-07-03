@@ -1,4 +1,5 @@
 import { StyleSheet, Text, View } from 'react-native';
+import { colors } from '../theme';
 
 type StatRowProps = {
   label: string;
@@ -17,17 +18,26 @@ export function StatRow({ label, value }: StatRowProps) {
 const styles = StyleSheet.create({
   row: {
     alignItems: 'center',
+    backgroundColor: 'rgba(7, 13, 32, 0.48)',
+    borderColor: 'rgba(84, 213, 253, 0.12)',
+    borderRadius: 14,
+    borderWidth: 1,
     flexDirection: 'row',
     justifyContent: 'space-between',
-    paddingVertical: 7,
+    marginTop: 8,
+    paddingHorizontal: 12,
+    paddingVertical: 10,
   },
   label: {
-    color: '#aeb6cf',
-    fontSize: 15,
+    color: colors.textMuted,
+    fontSize: 12,
+    fontWeight: '800',
+    letterSpacing: 0.6,
+    textTransform: 'uppercase',
   },
   value: {
-    color: '#f7d77a',
+    color: colors.goldLight,
     fontSize: 16,
-    fontWeight: '700',
+    fontWeight: '900',
   },
 });

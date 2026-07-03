@@ -1,5 +1,6 @@
 import { useEffect, useRef } from 'react';
 import { Animated, Easing, StyleSheet, Text, View } from 'react-native';
+import { colors } from '../theme';
 import type { AdventureEvent } from '../types/game';
 
 type PixelAdventureSceneProps = {
@@ -171,15 +172,15 @@ const styles = StyleSheet.create({
     gap: 12,
   },
   scene: {
-    backgroundColor: '#14100f',
-    borderColor: '#44312a',
-    borderRadius: 18,
-    borderWidth: 2,
+    backgroundColor: colors.background,
+    borderColor: 'rgba(84, 213, 253, 0.26)',
+    borderRadius: 22,
+    borderWidth: 1,
     height: 160,
     overflow: 'hidden',
   },
   topCurtain: {
-    backgroundColor: '#a8191f',
+    backgroundColor: 'rgba(168, 121, 255, 0.38)',
     height: 30,
     left: -12,
     position: 'absolute',
@@ -189,8 +190,8 @@ const styles = StyleSheet.create({
     zIndex: 5,
   },
   statusBadge: {
-    backgroundColor: '#f8efe2',
-    borderColor: '#4a392c',
+    backgroundColor: colors.goldLight,
+    borderColor: colors.goldDark,
     borderRadius: 8,
     borderWidth: 2,
     paddingHorizontal: 10,
@@ -201,7 +202,7 @@ const styles = StyleSheet.create({
     zIndex: 8,
   },
   statusText: {
-    color: '#2b2530',
+    color: '#432c00',
     fontSize: 11,
     fontWeight: '900',
   },
@@ -273,7 +274,7 @@ const styles = StyleSheet.create({
   },
   platform: {
     alignItems: 'center',
-    backgroundColor: '#6a3d21',
+    backgroundColor: '#241a17',
     bottom: 0,
     flexDirection: 'row',
     height: 28,
@@ -283,14 +284,14 @@ const styles = StyleSheet.create({
     right: 0,
   },
   pixel: {
-    backgroundColor: '#f6b24b',
+    backgroundColor: colors.gold,
     height: 12,
     width: 12,
   },
   captionBox: {
     alignItems: 'center',
-    backgroundColor: '#111827',
-    borderColor: '#2d354b',
+    backgroundColor: 'rgba(7, 13, 32, 0.72)',
+    borderColor: 'rgba(84, 213, 253, 0.18)',
     borderRadius: 16,
     borderWidth: 1,
     flexDirection: 'row',
@@ -304,12 +305,12 @@ const styles = StyleSheet.create({
     flex: 1,
   },
   eventTitle: {
-    color: '#fff3d6',
+    color: colors.text,
     fontSize: 16,
     fontWeight: '900',
   },
   eventDescription: {
-    color: '#aeb6cf',
+    color: colors.textMuted,
     fontSize: 13,
     lineHeight: 18,
     marginTop: 4,

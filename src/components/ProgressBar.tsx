@@ -1,5 +1,6 @@
 import { useEffect, useRef } from 'react';
 import { Animated, StyleSheet, View } from 'react-native';
+import { colors } from '../theme';
 import { clamp } from '../utils/clamp';
 
 type ProgressBarProps = {
@@ -49,8 +50,9 @@ export function ProgressBar({ progress }: ProgressBarProps) {
 
   return (
     <View style={styles.track}>
-      <Animated.View style={[styles.fill, { width }]}>
+      <Animated.View style={[styles.fill, { width }]}> 
         <Animated.View style={[styles.shimmer, { opacity: shimmerOpacity }]} />
+        <View style={styles.glowCap} />
       </Animated.View>
     </View>
   );
@@ -58,23 +60,35 @@ export function ProgressBar({ progress }: ProgressBarProps) {
 
 const styles = StyleSheet.create({
   track: {
-    backgroundColor: '#101421',
+    backgroundColor: colors.background,
     borderRadius: 999,
-    height: 12,
+    borderColor: 'rgba(157, 143, 124, 0.22)',
+    borderWidth: 1,
+    height: 14,
     overflow: 'hidden',
     width: '100%',
   },
   fill: {
-    backgroundColor: '#f0b84b',
+    backgroundColor: colors.gold,
     borderRadius: 999,
     height: '100%',
     overflow: 'hidden',
   },
   shimmer: {
-    backgroundColor: '#fff2b8',
+    backgroundColor: colors.goldLight,
     borderRadius: 999,
     height: '100%',
     marginLeft: '58%',
     width: '28%',
+  },
+  glowCap: {
+    backgroundColor: colors.goldLight,
+    borderRadius: 999,
+    height: 8,
+    opacity: 0.9,
+    position: 'absolute',
+    right: 3,
+    top: 2,
+    width: 8,
   },
 });

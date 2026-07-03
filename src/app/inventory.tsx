@@ -2,6 +2,7 @@ import { ScrollView, StyleSheet, Text } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { ItemRow } from '../components/ItemRow';
 import { useGameStore } from '../store/gameStore';
+import { colors } from '../theme';
 import type { Item } from '../types/game';
 
 export default function InventoryScreen() {
@@ -15,7 +16,7 @@ export default function InventoryScreen() {
     <SafeAreaView style={styles.safeArea}>
       <ScrollView contentContainerStyle={styles.content}>
         <Text style={styles.title}>Inventory</Text>
-        <Text style={styles.subtitle}>Equip a weapon and armor to raise Tiny Knight's power.</Text>
+        <Text style={styles.subtitle}>Sort glowing relics, equip upgrades, and tune combat power.</Text>
         {sortedInventory.map((item) => (
           <ItemRow
             key={item.id}
@@ -35,7 +36,7 @@ function isEquipped(item: Item, hero: { equippedWeaponId?: string; equippedArmor
 
 const styles = StyleSheet.create({
   safeArea: {
-    backgroundColor: '#0b0f1a',
+    backgroundColor: colors.background,
     flex: 1,
   },
   content: {
@@ -44,12 +45,13 @@ const styles = StyleSheet.create({
     paddingBottom: 32,
   },
   title: {
-    color: '#fff3d6',
-    fontSize: 34,
+    color: colors.text,
+    fontSize: 36,
     fontWeight: '900',
+    letterSpacing: -0.6,
   },
   subtitle: {
-    color: '#9fa9c4',
+    color: colors.textMuted,
     fontSize: 15,
     lineHeight: 22,
     marginTop: -8,

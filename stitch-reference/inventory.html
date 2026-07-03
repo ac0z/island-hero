@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Island Hero - Inventory</title>
+<!-- Google Fonts -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;700;800&amp;family=Plus+Jakarta+Sans:wght@400;500;700;800&amp;display=swap" rel="stylesheet"/>
+<!-- Material Symbols -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "surface-tint": "#fabb4f",
+                        "on-secondary": "#003543",
+                        "primary-fixed": "#ffdead",
+                        "secondary-fixed": "#b7eaff",
+                        "primary-container": "#f4b64a",
+                        "on-secondary-fixed-variant": "#004e60",
+                        "surface-container-low": "#151b2e",
+                        "on-error-container": "#ffdad6",
+                        "on-primary-fixed": "#281900",
+                        "background": "#0c1325",
+                        "outline-variant": "#504536",
+                        "on-secondary-container": "#003b49",
+                        "surface-container-high": "#23293d",
+                        "tertiary": "#87f49c",
+                        "on-surface": "#dce1fc",
+                        "surface-dim": "#0c1325",
+                        "tertiary-container": "#6bd782",
+                        "secondary-fixed-dim": "#54d5fd",
+                        "secondary": "#54d5fd",
+                        "on-secondary-fixed": "#001f28",
+                        "error-container": "#93000a",
+                        "on-tertiary-container": "#005c27",
+                        "on-primary-fixed-variant": "#604100",
+                        "on-tertiary": "#003915",
+                        "on-surface-variant": "#d4c4b0",
+                        "surface-container-highest": "#2e3448",
+                        "surface-container-lowest": "#070d20",
+                        "on-error": "#690005",
+                        "inverse-on-surface": "#2a3044",
+                        "tertiary-fixed": "#8dfaa1",
+                        "surface-bright": "#33384d",
+                        "outline": "#9d8f7c",
+                        "on-tertiary-fixed": "#002109",
+                        "surface": "#0c1325",
+                        "tertiary-fixed-dim": "#71dd87",
+                        "surface-variant": "#2e3448",
+                        "inverse-surface": "#dce1fc",
+                        "secondary-container": "#00acd2",
+                        "on-primary-container": "#6a4800",
+                        "primary": "#ffd79a",
+                        "on-primary": "#432c00",
+                        "on-tertiary-fixed-variant": "#005322",
+                        "primary-fixed-dim": "#fabb4f",
+                        "surface-container": "#191f32",
+                        "error": "#ffb4ab",
+                        "on-background": "#dce1fc",
+                        "inverse-primary": "#7f5700"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "sm": "8px",
+                        "unit": "4px",
+                        "xl": "32px",
+                        "lg": "24px",
+                        "gutter": "16px",
+                        "md": "16px",
+                        "xs": "4px",
+                        "safe-area": "20px"
+                    },
+                    "fontFamily": {
+                        "headline-lg-mobile": ["Bricolage Grotesque"],
+                        "body-md": ["Plus Jakarta Sans"],
+                        "body-lg": ["Plus Jakarta Sans"],
+                        "label-sm": ["Plus Jakarta Sans"],
+                        "stats-num": ["Plus Jakarta Sans"],
+                        "title-md": ["Bricolage Grotesque"],
+                        "display-hero": ["Bricolage Grotesque"],
+                        "headline-lg": ["Bricolage Grotesque"]
+                    },
+                    "fontSize": {
+                        "headline-lg-mobile": ["24px", { "lineHeight": "32px", "fontWeight": "700" }],
+                        "body-md": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+                        "body-lg": ["18px", { "lineHeight": "26px", "fontWeight": "500" }],
+                        "label-sm": ["13px", { "lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "700" }],
+                        "stats-num": ["14px", { "lineHeight": "18px", "fontWeight": "800" }],
+                        "title-md": ["20px", { "lineHeight": "28px", "fontWeight": "600" }],
+                        "display-hero": ["48px", { "lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "800" }],
+                        "headline-lg": ["32px", { "lineHeight": "40px", "fontWeight": "700" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        /* Base styles & utility classes for effects */
+        body {
+            background-color: #0c1325;
+            background-image: 
+                radial-gradient(circle at 50% 0%, rgba(244, 182, 74, 0.05) 0%, transparent 50%),
+                radial-gradient(circle at 80% 80%, rgba(84, 213, 253, 0.03) 0%, transparent 40%);
+            background-attachment: fixed;
+        }
+        
+        .glass-panel {
+            background: rgba(21, 27, 46, 0.8);
+            backdrop-filter: blur(24px);
+            -webkit-backdrop-filter: blur(24px);
+            box-shadow: 
+                0 20px 40px rgba(0,0,0,0.5),
+                inset 0 0 12px rgba(255, 255, 255, 0.03);
+        }
+        
+        .btn-primary {
+            background: linear-gradient(180deg, #F4B64A 0%, #C98E2D 100%);
+            box-shadow: inset 0 2px 0 rgba(255, 255, 255, 0.3);
+        }
+    </style>
+</head>
+<body class="text-on-surface font-body-md antialiased min-h-screen flex flex-col relative selection:bg-primary-container selection:text-on-primary-container">
+<!-- TopAppBar -->
+<header class="fixed top-0 w-full z-50 flex flex-col justify-center px-gutter h-24 pt-safe-area bg-surface/80 backdrop-blur-xl shadow-xl transition-all border-b-0">
+<div class="flex items-center justify-between w-full max-w-7xl mx-auto">
+<!-- Leading: Avatar & Brand -->
+<div class="flex items-center gap-md">
+<div class="w-12 h-12 rounded-full overflow-hidden border-2 border-primary/30 flex-shrink-0 bg-surface-container relative">
+<img class="w-full h-full object-cover" data-alt="A detailed digital painting of a heroic tiny knight's face inside a circular profile avatar, featuring a shiny metal helmet with a glowing cyan plume. The background is a warm sunset sky. The style is 16-bit pixel art blended with high-definition rendering, fitting a cozy dark fantasy game UI." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCLcvUyMiORKHYG4e3y8bvk5dlr0TDXn1j6WqZ1AUQ8kY7oEV9fP48D9d6zFDwPlMarQA1DDlxnH1EvauH_Ak8UW8Avw846Pl58PLolZ9wbkZq-W0tykkzLotEmLZj3Z1yrGBmhxEyvgIKFPiVKf3PVhq5_xCtvgeOM94v0S61zYSA4US_3D27BWxNS97FisXNzZ3tBH5XFlc0s84tHOvnJNj1Qw6ztgNw9nzADFgYKEqnLS0sGH_PpcXMPO0CroaOy1qSGUpokqcc"/>
+</div>
+<h1 class="font-headline-lg-mobile text-headline-lg-mobile bg-gradient-to-b from-primary to-primary-container bg-clip-text text-transparent md:font-headline-lg md:text-headline-lg tracking-tight">Island Hero</h1>
+</div>
+<!-- Desktop Navigation Cluster (Hidden on Mobile) -->
+<nav class="hidden md:flex items-center gap-lg">
+<a class="flex items-center gap-sm font-label-sm text-label-sm text-on-surface-variant hover:text-primary transition-colors" href="#"><span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">home</span>Home</a>
+<a class="flex items-center gap-sm font-label-sm text-label-sm text-on-surface-variant hover:text-primary transition-colors" href="#"><span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">swords</span>Dungeons</a>
+<a class="flex items-center gap-sm font-label-sm text-label-sm text-primary bg-primary-container/10 px-4 py-2 rounded-lg border border-primary/20" href="#"><span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">inventory_2</span>Inventory</a>
+</nav>
+<!-- Trailing: Icon -->
+<button class="text-primary hover:opacity-80 transition-opacity active:scale-95 p-2 rounded-full hover:bg-surface-variant/50 flex-shrink-0">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">settings</span>
+</button>
+</div>
+</header>
+<!-- Main Content Canvas -->
+<main class="flex-1 w-full max-w-7xl mx-auto mt-24 mb-24 px-gutter pt-lg pb-safe-area flex flex-col md:flex-row gap-lg">
+<!-- Character Preview Sidebar -->
+<aside class="w-full md:w-1/3 flex flex-col gap-md">
+<div class="glass-panel rounded-xl p-md border border-primary/20 relative overflow-hidden group">
+<!-- Atmospheric background glow -->
+<div class="absolute inset-0 bg-gradient-to-b from-secondary/10 to-transparent opacity-50"></div>
+<h2 class="font-title-md text-title-md text-primary mb-md relative z-10 flex items-center justify-between">
+                    Sir Galahad
+                    <span class="font-label-sm text-label-sm bg-surface-container px-2 py-1 rounded text-secondary border border-secondary/30">Lv. 14</span>
+</h2>
+<div class="relative w-full aspect-square rounded-lg bg-surface-container-lowest border border-outline-variant/30 overflow-hidden flex items-center justify-center mb-md group-hover:border-primary/50 transition-colors shadow-inner">
+<!-- Specific Image Placeholder injected here -->
+<img alt="Tiny Knight Character" class="w-full h-full object-cover transform group-hover:scale-105 transition-transform duration-500" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDnUTI8L5Mv7ZmemBr0FHO7DioJDK7juqZmg5-p38JoZQhgFinWMZ8zD2mHVr76wVKa6l8HA5_GQQsDPIqaWZQSWlXm9F0TBfOIsTS3hySLhWkcRnqMih4RPu69SgKHsTIQvadnDdNTPb01cUy9c9pBh4s6N1ktji9yHh2y7LTsq5rkKtrvyA8do6nWEbY8bqKCpeMnCPne6ExsbbxvZYtC9q5cMoPcPZ1WFVlrIZtb597tSiKFkNWmsETb2IELCrHTjypSkuuAXd4"/>
+</div>
+<!-- Quick Stats -->
+<div class="grid grid-cols-2 gap-sm relative z-10">
+<div class="bg-surface-container/50 rounded-lg p-2 border border-outline-variant/20 flex flex-col">
+<span class="font-label-sm text-label-sm text-on-surface-variant flex items-center gap-1"><span class="material-symbols-outlined text-[14px] text-error">swords</span>ATK</span>
+<span class="font-stats-num text-stats-num text-on-surface mt-1">1,240</span>
+</div>
+<div class="bg-surface-container/50 rounded-lg p-2 border border-outline-variant/20 flex flex-col">
+<span class="font-label-sm text-label-sm text-on-surface-variant flex items-center gap-1"><span class="material-symbols-outlined text-[14px] text-secondary">shield</span>DEF</span>
+<span class="font-stats-num text-stats-num text-on-surface mt-1">850</span>
+</div>
+</div>
+</div>
+<!-- Equipped Items Mini-Summary (Optional flavor) -->
+<div class="glass-panel rounded-xl p-md border border-outline-variant/30 flex gap-sm justify-between">
+<div class="w-12 h-12 rounded bg-surface-container border border-primary relative shadow-[0_0_10px_rgba(244,182,74,0.3)]">
+<span class="material-symbols-outlined absolute inset-0 flex items-center justify-center text-primary" style="font-variation-settings: 'FILL' 1;">swords</span>
+</div>
+<div class="w-12 h-12 rounded bg-surface-container border border-secondary/50 relative">
+<span class="material-symbols-outlined absolute inset-0 flex items-center justify-center text-secondary/50" style="font-variation-settings: 'FILL' 0;">shield</span>
+</div>
+<div class="w-12 h-12 rounded bg-surface-container border border-outline-variant/30 relative">
+<span class="material-symbols-outlined absolute inset-0 flex items-center justify-center text-outline-variant" style="font-variation-settings: 'FILL' 0;">ring_volume</span>
+</div>
+<div class="w-12 h-12 rounded bg-surface-container border border-outline-variant/30 relative">
+<span class="material-symbols-outlined absolute inset-0 flex items-center justify-center text-outline-variant" style="font-variation-settings: 'FILL' 0;">footprint</span>
+</div>
+</div>
+</aside>
+<!-- Inventory Grid Area -->
+<section class="w-full md:w-2/3 flex flex-col gap-md">
+<!-- Filters / Sorting Tabs -->
+<div class="flex gap-sm overflow-x-auto pb-2 hide-scrollbar">
+<button class="px-4 py-2 rounded-full font-label-sm text-label-sm bg-primary text-on-primary whitespace-nowrap shadow-[0_0_15px_rgba(244,182,74,0.4)]">All Items</button>
+<button class="px-4 py-2 rounded-full font-label-sm text-label-sm bg-surface-container text-on-surface-variant hover:text-on-surface border border-outline-variant/30 whitespace-nowrap transition-colors">Weapons</button>
+<button class="px-4 py-2 rounded-full font-label-sm text-label-sm bg-surface-container text-on-surface-variant hover:text-on-surface border border-outline-variant/30 whitespace-nowrap transition-colors">Armor</button>
+<button class="px-4 py-2 rounded-full font-label-sm text-label-sm bg-surface-container text-on-surface-variant hover:text-on-surface border border-outline-variant/30 whitespace-nowrap transition-colors">Consumables</button>
+</div>
+<!-- Bento Grid of Items -->
+<div class="grid grid-cols-2 lg:grid-cols-3 gap-md">
+<!-- Active Item: Bone Blade (Rare) -->
+<div class="glass-panel rounded-xl p-3 flex flex-col gap-3 relative cursor-pointer border-2 border-primary shadow-[0_0_20px_rgba(244,182,74,0.2)] transform scale-[1.02] transition-transform z-10 bg-gradient-to-b from-surface-container-low/90 to-surface-container/90">
+<div class="absolute -top-3 left-1/2 -translate-x-1/2 bg-primary text-on-primary font-label-sm text-label-sm px-3 py-1 rounded-full shadow-lg flex items-center gap-1 z-20">
+<span class="material-symbols-outlined text-[14px]">check_circle</span> Equipped
+                    </div>
+<div class="w-full aspect-square rounded-lg bg-surface-container-highest border border-secondary/50 relative overflow-hidden flex items-center justify-center shadow-[inset_0_0_20px_rgba(84,213,253,0.1)]">
+<!-- Rare Blue Glow Background -->
+<div class="absolute inset-0 bg-radial-gradient from-secondary/20 to-transparent opacity-60"></div>
+<img class="w-3/4 h-3/4 object-contain relative z-10 drop-shadow-[0_0_8px_rgba(84,213,253,0.6)]" data-alt="A highly detailed, 16-bit pixel art style illustration of a 'Bone Blade'. The sword is crafted from polished, ancient white bone with dark runic engravings along the edge. It emits a faint, eerie blue magical glow. The background is a dark, neutral slate to make the blue glow pop. The style fits a premium dark fantasy RPG inventory icon." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBc0EMVmxveZcxYryhUF3mdRqJNWuuxNltBLEjWRpSZac12d92nFcxuC8n1BDKovETPt3U-ONQc0oXariRFLB2lf7Y_SUVbMfkjGCFZw1vFC5qsIsOZuZOf0EiVNEOOtmERSXHP6xc46fyn_eTdv2DQhx6D34a2Bw_G8PEw9Dhj0aylPh-rT_sxmFFRaB7-aWOX7ErT2nlAcRlFdHAhEkQoLYV4Uvl4WaPqfuYha9Die8WCL165z1h5U73PQBEkpCDTWbpAOvIZHJs"/>
+</div>
+<div class="flex flex-col">
+<h3 class="font-body-lg text-body-lg text-on-surface truncate">Bone Blade</h3>
+<span class="font-label-sm text-label-sm text-secondary">Rare Weapon</span>
+</div>
+<div class="mt-auto pt-2 border-t border-outline-variant/30 flex justify-between items-center">
+<span class="font-stats-num text-stats-num text-on-surface flex items-center gap-1"><span class="material-symbols-outlined text-[14px] text-error">swords</span> +45</span>
+<span class="w-2 h-2 rounded-full bg-secondary shadow-[0_0_6px_rgba(84,213,253,0.8)]"></span>
+</div>
+</div>
+<!-- Epic Item: Scaled Plate -->
+<div class="glass-panel rounded-xl p-3 flex flex-col gap-3 relative cursor-pointer border border-tertiary/50 hover:border-tertiary transition-colors hover:-translate-y-1 group bg-gradient-to-br from-surface-container-low/80 to-surface-container-lowest/80">
+<div class="w-full aspect-square rounded-lg bg-surface-container-highest border border-tertiary/30 relative overflow-hidden flex items-center justify-center group-hover:shadow-[inset_0_0_20px_rgba(135,244,156,0.1)] transition-shadow">
+<!-- Epic Greenish/Violet Glow (Using config Tertiary) -->
+<div class="absolute inset-0 bg-radial-gradient from-tertiary/10 to-transparent opacity-0 group-hover:opacity-100 transition-opacity"></div>
+<img class="w-3/4 h-3/4 object-contain relative z-10 drop-shadow-[0_4px_6px_rgba(0,0,0,0.5)] group-hover:drop-shadow-[0_0_12px_rgba(135,244,156,0.4)] transition-all" data-alt="A top-tier 'Scaled Plate' armor piece in a detailed pixel art style. The armor is forged from dark, iridescent dragon scales that shimmer with a faint violet and green magical aura. The metal trim is a tarnished silver. The style is heavy, tactile, and belongs in a high-end dark fantasy game interface." src="https://lh3.googleusercontent.com/aida-public/AB6AXuA5BcGYsIXnNL8mS47mcGfK0fpCBATThp7t4uK-iTa2IHLn_2dYgSdTEKOthyTthRMWaTL14d73B1Zbs8-IRWpA0GJzRxPEKg4k9aOHBNnIHqfNRH67VjuIUADcO7fmG0EiMJdqNHqN5WTVMAvskLav1vNSHnW3c6o8U2g6EocJ859q_W0XU3YrgVmi60RMf7-J6WETRA0YouXgV4N0S2sZ4GDPrwHMSYspyP-YJ4NvHHQA5B_-YHI1myolz7ynGNP-gax-n5G_M5E"/>
+</div>
+<div class="flex flex-col">
+<h3 class="font-body-lg text-body-lg text-on-surface truncate">Scaled Plate</h3>
+<span class="font-label-sm text-label-sm text-tertiary">Epic Armor</span>
+</div>
+<div class="mt-auto pt-2 border-t border-outline-variant/30 flex justify-between items-center">
+<span class="font-stats-num text-stats-num text-on-surface flex items-center gap-1"><span class="material-symbols-outlined text-[14px] text-secondary">shield</span> +120</span>
+<span class="w-2 h-2 rounded-full bg-tertiary shadow-[0_0_6px_rgba(135,244,156,0.8)]"></span>
+</div>
+</div>
+<!-- Common Item: Rusty Sword -->
+<div class="glass-panel rounded-xl p-3 flex flex-col gap-3 relative cursor-pointer border border-outline-variant/30 hover:border-outline-variant transition-colors hover:-translate-y-1 opacity-80 hover:opacity-100">
+<div class="w-full aspect-square rounded-lg bg-surface-container-highest border border-outline-variant/20 relative overflow-hidden flex items-center justify-center">
+<img class="w-3/4 h-3/4 object-contain relative z-10 drop-shadow-[0_4px_4px_rgba(0,0,0,0.4)]" data-alt="A basic, low-level 'Rusty Sword' inventory icon. 16-bit pixel art style. The blade is chipped, weathered, and covered in orange-brown rust spots. The hilt is wrapped in worn leather. No magical glow. Lit plainly against a dark background to emphasize its common, mundane nature in an RPG." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCL2bTmINm4rClAXwBn_eqq5UchSPeBAd9OkQJzKCZ1bO_lRmDVVfmmhKMFSK3CtyxTtP9zpCanNlzmYG6k3rBJLsoR2HtxA5QFzUSezZ5VJ6pggmuh16G39CawxtH7jLze-ibPP6pqy1d5HG7cDv1_ywRxEcXX0iZl1wwCe1jor6JANcEXOHNEf_UEsVLt79ztNkz0LnnFL_RiwDHO1S88qY-3PFcArLLgDkagL61VOxBz6P7PAHpF7VVzbGVRNQPGJy95-zrLcWo"/>
+</div>
+<div class="flex flex-col">
+<h3 class="font-body-lg text-body-lg text-on-surface-variant truncate">Rusty Sword</h3>
+<span class="font-label-sm text-label-sm text-outline">Common Weapon</span>
+</div>
+<div class="mt-auto pt-2 border-t border-outline-variant/20 flex justify-between items-center">
+<span class="font-stats-num text-stats-num text-on-surface-variant flex items-center gap-1"><span class="material-symbols-outlined text-[14px] text-error">swords</span> +8</span>
+<span class="w-2 h-2 rounded-full bg-outline"></span>
+</div>
+</div>
+<!-- Empty Slot (Skeuomorphic flavor) -->
+<div class="glass-panel rounded-xl p-3 flex flex-col gap-3 relative border border-outline-variant/10 border-dashed opacity-40">
+<div class="w-full aspect-square rounded-lg bg-surface-container-lowest border border-outline-variant/10 border-dashed relative flex items-center justify-center">
+<span class="material-symbols-outlined text-3xl text-outline-variant/30">add</span>
+</div>
+<div class="flex flex-col invisible">
+<h3 class="font-body-lg text-body-lg">Empty</h3>
+<span class="font-label-sm text-label-sm">Slot</span>
+</div>
+</div>
+</div>
+</section>
+</main>
+<!-- BottomNavBar (Mobile Only) -->
+<nav class="md:hidden fixed bottom-0 w-full z-50 flex justify-around items-center px-gutter pb-safe-area h-20 bg-surface-container/80 backdrop-blur-xl rounded-t-xl border-t-0 shadow-[0_-20px_40px_rgba(0,0,0,0.5)]">
+<!-- Inactive: Home -->
+<a class="flex flex-col items-center justify-center text-on-surface-variant opacity-70 hover:text-primary transition-colors active:scale-95 transition-transform w-16" href="#">
+<span class="material-symbols-outlined mb-1" style="font-variation-settings: 'FILL' 0;">home</span>
+<span class="font-label-sm text-label-sm">Home</span>
+</a>
+<!-- Inactive: Dungeons -->
+<a class="flex flex-col items-center justify-center text-on-surface-variant opacity-70 hover:text-primary transition-colors active:scale-95 transition-transform w-16" href="#">
+<span class="material-symbols-outlined mb-1" style="font-variation-settings: 'FILL' 0;">swords</span>
+<span class="font-label-sm text-label-sm">Dungeons</span>
+</a>
+<!-- Active: Inventory -->
+<a class="flex flex-col items-center justify-center bg-primary-container text-on-primary-container rounded-xl px-4 py-1 transition-all duration-300 w-auto shadow-inner active:scale-95" href="#">
+<span class="material-symbols-outlined mb-0.5" style="font-variation-settings: 'FILL' 1;">inventory_2</span>
+<span class="font-label-sm text-label-sm">Inventory</span>
+</a>
+</nav>
+<!-- Global style helper to hide scrollbar for horizontal lists but keep functionality -->
+<style>
+        .hide-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .hide-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+    </style>
+</body></html>

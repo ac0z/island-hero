@@ -10,6 +10,7 @@ import { StatRow } from '../components/StatRow';
 import { getDungeonById } from '../data/dungeons';
 import { getItemById } from '../data/items';
 import { useGameStore } from '../store/gameStore';
+import { colors } from '../theme';
 import { formatTime } from '../utils/formatTime';
 
 export default function HomeScreen() {
@@ -106,8 +107,10 @@ export default function HomeScreen() {
   return (
     <ScreenShell>
       <RewardModal reward={lastReward} onContinue={() => void clearLastReward()} />
+      <View style={styles.orbGold} />
+      <View style={styles.orbCyan} />
       <Text style={styles.title}>Island Hero</Text>
-      <Text style={styles.subtitle}>A tiny knight, real-world adventures.</Text>
+      <Text style={styles.subtitle}>Arcane island console for real-time adventures.</Text>
 
       <View style={styles.liveIsland}>
         <View style={[styles.liveDot, adventureReady && styles.liveDotReady]} />
@@ -210,33 +213,54 @@ function ScreenShell({ children }: { children: ReactNode }) {
 
 const styles = StyleSheet.create({
   safeArea: {
-    backgroundColor: '#0b0f1a',
+    backgroundColor: colors.background,
     flex: 1,
   },
   content: {
     gap: 16,
     padding: 20,
-    paddingBottom: 32,
+    paddingBottom: 38,
+  },
+  orbGold: {
+    backgroundColor: colors.gold,
+    borderRadius: 120,
+    height: 180,
+    opacity: 0.1,
+    position: 'absolute',
+    right: -80,
+    top: -54,
+    width: 180,
+  },
+  orbCyan: {
+    backgroundColor: colors.cyan,
+    borderRadius: 120,
+    height: 160,
+    left: -90,
+    opacity: 0.08,
+    position: 'absolute',
+    top: 150,
+    width: 160,
   },
   loading: {
-    color: '#fff3d6',
+    color: colors.text,
     fontSize: 18,
   },
   title: {
-    color: '#fff3d6',
-    fontSize: 36,
+    color: colors.text,
+    fontSize: 38,
     fontWeight: '900',
+    letterSpacing: -0.8,
   },
   subtitle: {
-    color: '#9fa9c4',
+    color: colors.textMuted,
     fontSize: 15,
     marginTop: -10,
   },
   liveIsland: {
     alignItems: 'center',
     alignSelf: 'center',
-    backgroundColor: '#05070c',
-    borderColor: '#2c3347',
+    backgroundColor: 'rgba(7, 13, 32, 0.78)',
+    borderColor: 'rgba(84, 213, 253, 0.25)',
     borderRadius: 999,
     borderWidth: 1,
     flexDirection: 'row',
@@ -247,39 +271,44 @@ const styles = StyleSheet.create({
     paddingVertical: 10,
   },
   liveDot: {
-    backgroundColor: '#7f8aa5',
+    backgroundColor: colors.cyan,
     borderRadius: 999,
     height: 9,
     width: 9,
   },
   liveDotReady: {
-    backgroundColor: '#77d38b',
+    backgroundColor: colors.emerald,
   },
   liveIslandText: {
-    color: '#e7ecfb',
+    color: colors.text,
     flexShrink: 1,
     fontSize: 13,
     fontWeight: '800',
   },
   heroCard: {
     alignItems: 'center',
+    borderColor: 'rgba(84, 213, 253, 0.35)',
     flexDirection: 'row',
     gap: 16,
   },
   heroIcon: {
-    fontSize: 56,
+    backgroundColor: 'rgba(84, 213, 253, 0.12)',
+    borderRadius: 24,
+    fontSize: 52,
+    overflow: 'hidden',
+    padding: 10,
   },
   heroText: {
     flex: 1,
     gap: 8,
   },
   heroName: {
-    color: '#fff3d6',
+    color: colors.text,
     fontSize: 24,
     fontWeight: '900',
   },
   heroLevel: {
-    color: '#cdd5ec',
+    color: colors.textMuted,
   },
   dashboardCard: {
     gap: 12,
@@ -290,38 +319,40 @@ const styles = StyleSheet.create({
     justifyContent: 'space-between',
   },
   dashboardSubtitle: {
-    color: '#aeb6cf',
+    color: colors.textMuted,
     fontSize: 14,
     marginTop: -2,
   },
   dashboardBadge: {
-    backgroundColor: '#111827',
+    backgroundColor: 'rgba(7, 13, 32, 0.72)',
+    borderColor: 'rgba(84, 213, 253, 0.22)',
     borderRadius: 999,
+    borderWidth: 1,
     fontSize: 24,
     overflow: 'hidden',
     padding: 10,
   },
   sectionTitle: {
-    color: '#fff3d6',
+    color: colors.text,
     fontSize: 20,
     fontWeight: '900',
     marginBottom: 8,
   },
   bodyText: {
-    color: '#cdd5ec',
+    color: colors.textMuted,
     fontSize: 16,
     lineHeight: 23,
   },
   largeNumber: {
-    color: '#f0b84b',
+    color: colors.gold,
     fontSize: 38,
     fontWeight: '900',
     marginTop: 8,
   },
   readyPanel: {
     alignItems: 'center',
-    backgroundColor: '#16261e',
-    borderColor: '#77d38b',
+    backgroundColor: 'rgba(116, 224, 138, 0.12)',
+    borderColor: colors.emerald,
     borderRadius: 18,
     borderWidth: 1,
     gap: 6,
@@ -343,27 +374,31 @@ const styles = StyleSheet.create({
     marginTop: 14,
   },
   miniStat: {
-    backgroundColor: '#141928',
+    backgroundColor: 'rgba(7, 13, 32, 0.65)',
+    borderColor: 'rgba(84, 213, 253, 0.14)',
     borderRadius: 16,
+    borderWidth: 1,
     flex: 1,
     padding: 12,
   },
   miniStatLabel: {
-    color: '#8d98b4',
+    color: colors.textMuted,
     fontSize: 12,
     fontWeight: '800',
     textTransform: 'uppercase',
   },
   miniStatValue: {
-    color: '#fff3d6',
+    color: colors.goldLight,
     fontSize: 16,
     fontWeight: '900',
     marginTop: 5,
   },
   primaryButton: {
     alignItems: 'center',
-    backgroundColor: '#c4822e',
+    backgroundColor: colors.goldDark,
+    borderColor: 'rgba(255, 215, 154, 0.36)',
     borderRadius: 16,
+    borderWidth: 1,
     marginTop: 16,
     paddingVertical: 14,
   },
@@ -373,12 +408,14 @@ const styles = StyleSheet.create({
     fontWeight: '900',
   },
   claimButton: {
-    backgroundColor: '#2ea85a',
+    backgroundColor: colors.emeraldDark,
   },
   secondaryButton: {
     alignItems: 'center',
-    backgroundColor: '#273044',
+    backgroundColor: colors.surfaceHighest,
+    borderColor: 'rgba(84, 213, 253, 0.2)',
     borderRadius: 16,
+    borderWidth: 1,
     marginTop: 14,
     paddingVertical: 13,
   },
